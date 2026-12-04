@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Medovik · Проверка входа</title>
+<link rel="icon" href="data:,">
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4efe4; color: #382f28; font: 1.1rem/1.5 system-ui,sans-serif; }
+main { max-width: 24rem; margin: 1.5rem; }
+h1 { line-height: 1.1; color: #20583c; }
+a { display: inline-block; padding: .65rem 1rem; border-radius: .6rem; color: white; background: #20583c; }
+</style>
+<main>
+<h1>Проверка входа</h1>
+<p id="status" role="status">Проверяем связь с сервером кабинета…</p>
+<p>Открой кабинет, введи почту и подтверди вход кодом из письма.</p>
+<a href="https://medovik.danilaleshanov.ru/account/">Открыть кабинет Medovik</a>
+</main>
+<script>
+const statusLine = document.querySelector('#status');
+const probe = new Image();
+const timeout = setTimeout(() => {
+  statusLine.textContent = 'Сервер кабинета не ответил за 12 секунд.';
+}, 12000);
+function showResult(message) {
+  clearTimeout(timeout);
+  statusLine.textContent = message;
+}
+probe.onload = () => showResult('Файл с сервера кабинета загрузился.');
+probe.onerror = () => showResult('Браузер не смог загрузить файл с сервера кабинета.');
+probe.src = 'https://medovik.danilaleshanov.ru/account/brand.png?lte=' + Date.now();
+</script>
+</html>
