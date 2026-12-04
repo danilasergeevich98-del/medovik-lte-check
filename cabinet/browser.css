@@ -1,0 +1,28 @@
+.browser-form { padding: 8px 3px 4px; gap: 10px; }
+.browser-form input {
+  width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #978974;
+  border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit;
+  box-shadow: inset 0 2px 3px #4e3b1b16;
+}
+.browser-form input:focus { outline: none; }
+#console textarea { background: var(--paper); }
+.browser-form .form-error { color: #842d21; }
+.browser-form .form-error:empty { display: none; }
+.browser-form .key { width: 100%; }
+#console > .hint, .section-head p, .readout dd { overflow-wrap: anywhere; min-width: 0; }
+
+.receipt-note {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px;
+  font-size: 13px; overflow-wrap: anywhere;
+}
+.receipt-note[hidden] { display: none; }
+.receipt-edit {
+  border: 0; background: transparent; padding: 2px 0;
+  color: inherit; text-decoration: underline; cursor: pointer;
+}
+
+.section-head.login-header { position: relative; display: block; padding: 20px; }
+.login-header img { position: absolute; top: 21px; right: 20px; width: 44.35px; height: auto; }
+.login-header h1 { padding-right: 54px; }
+.login-header p { margin-top: 8px; }
+.login-header p span { display: block; }
